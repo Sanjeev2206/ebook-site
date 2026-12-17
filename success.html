@@ -33,11 +33,23 @@
 <body>
   <main>
     <div class="check" aria-hidden="true">✓</div>
-    <h1>Thank you for your purchase!</h1>
-    <p>If you have completed your payment successfully, your Read for Speed eBook is ready.</p>
-    <a href="ebook%20oct%202026%20(1).pdf" download="Read-for-Speed-eBook.pdf">Download your PDF eBook</a>
-    <p class="note">Please keep a copy of the PDF for your personal use. If you have not completed payment, return to the website and complete checkout first.</p>
-    <a class="home-link" href="/">Return to website</a>
+    <h1 id="successTitle">Thank you for your purchase!</h1>
+    <p id="successMessage">If you have completed your payment successfully, your Read for Speed eBook is ready.</p>
+    <a id="downloadLink" href="ebook%20oct%202026%20(1).pdf" download="Read-for-Speed-eBook.pdf">Download your PDF eBook</a>
+    <p class="note" id="successNote">Please keep a copy of the PDF for your personal use. If you have not completed payment, return to the website and complete checkout first.</p>
+    <a class="home-link" id="homeLink" href="/">Return to website</a>
+  <script>
+    if (new URLSearchParams(location.search).get("lang") === "ko") {
+      document.documentElement.lang = "ko";
+      document.title = "구매 완료 | Read for Speed";
+      document.getElementById("successTitle").textContent = "구매해 주셔서 감사합니다!";
+      document.getElementById("successMessage").textContent = "결제가 성공적으로 완료되었다면 Read for Speed 전자책을 이용하실 수 있습니다.";
+      document.getElementById("downloadLink").textContent = "PDF 전자책 다운로드";
+      document.getElementById("downloadLink").setAttribute("download", "Read-for-Speed-Korean-eBook.pdf");
+      document.getElementById("successNote").textContent = "PDF 파일을 개인 용도로 보관해 주세요. 결제를 완료하지 않았다면 웹사이트로 돌아가 결제를 진행해 주세요.";
+      document.getElementById("homeLink").textContent = "웹사이트로 돌아가기";
+    }
+  </script>
   </main>
 </body>
 </html>
