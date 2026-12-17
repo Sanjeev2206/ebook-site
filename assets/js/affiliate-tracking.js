@@ -1,7 +1,7 @@
 /* Read for Speed — affiliate referral tracking
    Captures a referral code, stores attribution for 30 days, and registers
-   the referral with the Supabase Edge Function. Payment verification and
-   commission creation must happen separately through trusted gateway webhooks.
+   the referral directly with the Cloudflare Worker.
+   Payment verification and commission creation happen through Paddle webhooks.
 */
 (function () {
   "use strict";
@@ -10,9 +10,7 @@
   const REFERRAL_PATTERN = /^[A-Z0-9_-]{3,32}$/;
   const ATTRIBUTION_DAYS = 30;
   const AFFILIATE_API_URL =
-    "https://rthbcclfadbdkauapsck.supabase.co/functions/v1/affiliate-api";
-  const SUPABASE_PUBLISHABLE_KEY =
-    "sb_publishable_AVXVLCEc53CwwG4LH3qS_A_mJGEDYQJ";
+    "https://rfs-affiliate-webhook.sanjeev-sjv12.workers.dev/api/referral";
 
   function readStoredAttribution() {
     try {
@@ -50,12 +48,9 @@
       const response = await fetch(AFFILIATE_API_URL, {
         method: "POST",
         headers: {
-          "Content-Type": "application/json",
-          "apikey": SUPABASE_PUBLISHABLE_KEY
+          "Content-Type": "application/json"
         },
         body: JSON.stringify({
-          // Send common field-name variants so the Worker can read the code
-          // regardless of whether it expects camelCase or snake_case.
           influencer_code: data.code,
           influencerCode: data.code,
           referral_code: data.code,
@@ -67,13 +62,14 @@
 
       const result = await response.json();
 
-      if (!response.ok || !result.success) {
+      if (!response.ok || result.success !== true) {
         throw new Error(result.error || "Referral registration failed");
       }
 
       data.registered = true;
       data.registering = false;
       localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+      console.info("Read for Speed referral registered:", result.referralCode);
     } catch (error) {
       data.registering = false;
       console.warn("Read for Speed referral registration will retry:", error);
@@ -122,8 +118,6 @@
     if (!attribution) return {};
 
     return {
-      // Paddle customData is forwarded to the transaction webhook.
-      // Include common aliases so the Worker can reliably identify the affiliate.
       influencer_code: attribution.code,
       influencerCode: attribution.code,
       referral_code: attribution.code,
