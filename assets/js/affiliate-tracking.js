@@ -54,7 +54,12 @@
           "apikey": SUPABASE_PUBLISHABLE_KEY
         },
         body: JSON.stringify({
+          // Send common field-name variants so the Worker can read the code
+          // regardless of whether it expects camelCase or snake_case.
           influencer_code: data.code,
+          influencerCode: data.code,
+          referral_code: data.code,
+          referralCode: data.code,
           referral_id: data.referralId,
           landing_page: window.location.pathname
         })
@@ -117,7 +122,12 @@
     if (!attribution) return {};
 
     return {
+      // Paddle customData is forwarded to the transaction webhook.
+      // Include common aliases so the Worker can reliably identify the affiliate.
       influencer_code: attribution.code,
+      influencerCode: attribution.code,
+      referral_code: attribution.code,
+      referralCode: attribution.code,
       referral_id: attribution.referralId
     };
   };
