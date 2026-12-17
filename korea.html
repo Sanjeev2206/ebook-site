@@ -2586,8 +2586,8 @@ button.btn-primary {
   <p class="share-label">이 정보가 필요한 사람과 공유하세요</p>
 
   <div class="share-buttons">
-    <a href="#" aria-label="Share on X">X</a>
-    <a href="#" aria-label="Share on WhatsApp">WhatsApp</a>
+    <a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fwww.photoreadingebook.shop%2F" target="_blank" rel="noopener noreferrer" aria-label="Share on X">X</a>
+    <a href="https://wa.me/?text=https%3A%2F%2Fwww.photoreadingebook.shop%2F" target="_blank" rel="noopener noreferrer" aria-label="Share on WhatsApp">WhatsApp</a>
     <a href="mailto:?subject=Read for Speed&body=Check this out" aria-label="Share via Email">Email</a>
   </div>
 </section>
@@ -2758,7 +2758,10 @@ hideEdgeOnPages();
     },
     customData: window.getRfsAffiliateAttribution
       ? window.getRfsAffiliateAttribution()
-      : {}
+      : {},
+    settings: {
+      successUrl: "https://www.photoreadingebook.shop/success.html?lang=ko"
+    }
   });
 
 }
