@@ -3633,5 +3633,41 @@ hideEdgeOnPages();
 
   routeVisitor();
 </script>
+
+<!-- MOBILE NAVIGATION ALIGNMENT FIX -->
+<style>
+@media (max-width: 760px) {
+  .top-nav {
+    justify-content: flex-start !important;
+    direction: ltr !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+    scroll-padding-inline: 8px;
+  }
+  .top-nav a {
+    flex: 0 0 auto !important;
+    white-space: nowrap !important;
+  }
+  .top-nav a:first-child {
+    margin-inline-start: 0 !important;
+    margin-inline-end: 0 !important;
+  }
+}
+</style>
+<script>
+(() => {
+  const resetMobileNav = () => {
+    if (window.matchMedia("(max-width: 760px)").matches) {
+      const nav = document.querySelector(".top-nav");
+      if (nav) nav.scrollLeft = 0;
+    }
+  };
+  window.addEventListener("pageshow", resetMobileNav);
+  document.addEventListener("DOMContentLoaded", resetMobileNav);
+})();
+</script>
+
 </body>
 </html>
