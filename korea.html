@@ -3344,7 +3344,7 @@ document.getElementById("heroBuyBtn").textContent =
 showPaymentForCountry();
 </script>
 
-<!-- FINAL MOBILE NAVIGATION FIX -->
+<!-- FINAL MOBILE NAVIGATION FIX: ALL ITEMS VISIBLE WITHOUT SWIPING -->
 <style>
 @media (max-width: 760px) {
   .top-nav {
@@ -3355,90 +3355,77 @@ showPaymentForCountry();
     box-sizing: border-box !important;
     width: calc(100% - 20px) !important;
     max-width: 1180px !important;
-    min-height: 56px !important;
+    min-height: 0 !important;
+    height: auto !important;
     margin: 10px auto 16px !important;
-    padding: 7px !important;
-    display: flex !important;
-    flex-wrap: nowrap !important;
-    align-items: center !important;
-    justify-content: flex-start !important;
-    gap: 4px !important;
-    direction: ltr !important;
-    overflow-x: auto !important;
-    overflow-y: hidden !important;
-    overscroll-behavior-x: contain;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
-    scroll-behavior: auto !important;
-    overflow-anchor: none;
-  }
-
-  .top-nav::-webkit-scrollbar {
-    display: none;
-  }
-
-  .top-nav a {
-    position: relative !important;
-    flex: 0 0 auto !important;
-    min-width: max-content !important;
-    min-height: 40px !important;
-    padding: 9px 10px !important;
+    padding: 8px !important;
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    grid-auto-rows: minmax(40px, auto) !important;
+    align-items: stretch !important;
+    justify-content: stretch !important;
     gap: 6px !important;
-    font-size: .78rem !important;
-    white-space: nowrap !important;
+    direction: ltr !important;
+    overflow: visible !important;
+    border-radius: 15px !important;
   }
 
+  .top-nav a,
   .top-nav a#navLanguage {
-    position: static !important;
+    position: relative !important;
     left: auto !important;
+    right: auto !important;
+    top: auto !important;
+    box-sizing: border-box !important;
+    display: inline-flex !important;
+    flex: none !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 40px !important;
+    height: 100% !important;
+    margin: 0 !important;
+    padding: 7px 4px !important;
+    gap: 5px !important;
+    align-items: center !important;
+    justify-content: center !important;
+    font-size: .76rem !important;
+    line-height: 1.15 !important;
+    text-align: center !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere !important;
   }
 
   .top-nav a svg {
-    width: 18px !important;
-    height: 18px !important;
-    flex: 0 0 18px !important;
+    width: 17px !important;
+    height: 17px !important;
+    flex: 0 0 17px !important;
+  }
+
+  .top-nav a#navBuy {
+    white-space: normal !important;
   }
 }
 
-@media (max-width: 420px) {
+@media (max-width: 360px) {
   .top-nav {
-    gap: 3px !important;
-    padding: 6px !important;
+    gap: 5px !important;
+    padding: 7px !important;
   }
 
-  .top-nav a {
-    padding: 8px 8px !important;
-    font-size: .74rem !important;
+  .top-nav a,
+  .top-nav a#navLanguage {
+    padding: 6px 2px !important;
+    gap: 4px !important;
+    font-size: .68rem !important;
   }
 
   .top-nav a svg {
-    width: 16px !important;
-    height: 16px !important;
-    flex-basis: 16px !important;
+    width: 15px !important;
+    height: 15px !important;
+    flex-basis: 15px !important;
   }
 }
 </style>
-<script>
-/* Keep the mobile menu aligned to its first item after browser scroll restoration. */
-(() => {
-  const nav = document.querySelector(".top-nav");
-  if (!nav) return;
-
-  const resetMobileNav = () => {
-    if (!window.matchMedia("(max-width: 760px)").matches) return;
-    nav.scrollLeft = 0;
-    requestAnimationFrame(() => {
-      nav.scrollLeft = 0;
-      setTimeout(() => { nav.scrollLeft = 0; }, 80);
-    });
-  };
-
-  resetMobileNav();
-  window.addEventListener("pageshow", resetMobileNav);
-  window.addEventListener("load", resetMobileNav);
-  window.addEventListener("orientationchange", resetMobileNav);
-})();
-</script>
 
 </body>
 </html>
