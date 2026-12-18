@@ -2358,6 +2358,39 @@ button.btn-primary {
   }
 }
 
+
+/* INTERNATIONAL EDUCATION BRAND — HERO REFRESH */
+#hero.hero-section {
+  background: radial-gradient(circle at 82% 18%, rgba(213,182,107,.16), transparent 30%), linear-gradient(135deg, #f8faff 0%, #ffffff 52%, #eef3fa 100%);
+  color: #142744; border: 1px solid rgba(20,39,68,.08); box-shadow: 0 22px 60px rgba(20,39,68,.09);
+}
+#hero .hero-copy { max-width: 640px; }
+#hero .hero-badge { background: #142744; color: #f6e9c7; letter-spacing: .08em; font-size: .72rem; padding: 9px 15px; }
+#hero .hero-title { color: #142744; font-size: clamp(2.7rem, 5vw, 4.65rem); line-height: 1.06; letter-spacing: -.035em; font-weight: 600; }
+#hero .hero-title span { color: #315477; font-family: Inter, system-ui, sans-serif; font-size: clamp(1.65rem, 3vw, 2.35rem); line-height: 1.2; letter-spacing: -.025em; margin-top: 8px; }
+#hero .hero-subtitle { color: #536477; max-width: 570px; font-size: clamp(1rem, 1.3vw, 1.12rem); line-height: 1.75; margin-bottom: 22px; }
+#hero .hero-cta { min-height: 52px; border-radius: 12px; padding: 14px 24px; font-weight: 700; box-shadow: 0 9px 22px rgba(20,39,68,.16); }
+#hero .hero-secondary-cta { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; margin: 12px 0 0 10px; padding: 12px 18px; border: 1px solid rgba(20,39,68,.22); border-radius: 12px; color: #142744; background: rgba(255,255,255,.82); font-size: .94rem; font-weight: 650; text-decoration: none; transition: background .2s ease, transform .2s ease; }
+#hero .hero-secondary-cta:hover { background: #fff; transform: translateY(-2px); }
+#hero .hero-trust { color: #68788b; font-size: .82rem; line-height: 1.6; margin-top: 15px; }
+#hero .hero-visual { min-height: 360px; }
+#hero .hero-book { filter: drop-shadow(0 28px 34px rgba(20,39,68,.22)); }
+@media (max-width: 900px) {
+  #hero.hero-section { text-align: center; }
+  #hero .hero-copy { max-width: 680px; }
+  #hero .hero-subtitle { margin-left: auto; margin-right: auto; }
+  #hero .hero-visual { order: -1; }
+  #hero .hero-secondary-cta { margin-left: 6px; margin-right: 6px; }
+}
+@media (max-width: 520px) {
+  #hero.hero-section { width: calc(100% - 22px); padding: 26px 17px 30px; border-radius: 20px; }
+  #hero .hero-title { font-size: clamp(2.15rem, 9vw, 2.8rem); line-height: 1.1; }
+  #hero .hero-title span { font-size: clamp(1.25rem, 5.4vw, 1.65rem); line-height: 1.3; }
+  #hero .hero-subtitle { font-size: .96rem; line-height: 1.7; }
+  #hero .hero-cta, #hero .hero-secondary-cta { width: 100%; margin: 8px 0 0; }
+  #hero .hero-visual { min-height: 0; }
+}
+
 </style>
 </head>
 
@@ -2378,26 +2411,26 @@ button.btn-primary {
   <div class="hero-inner">
 
     <div class="hero-copy">
-
-     <h1 class="hero-title">
-  <span id="heroTitle1">Read 10x Faster</span>
-  <span id="heroTitle2">Without Losing Comprehension</span>
-</h1>
-
+      <span class="hero-badge" id="heroBadge">실용적인 디지털 학습 워크북</span>
+      <h1 class="hero-title">
+        <span id="heroTitle1">집중해서 읽고</span>
+        <span id="heroTitle2">목표를 향해 배우세요</span>
+      </h1>
       <p class="hero-subtitle" id="heroSubtitle">
-  For students handling massive syllabus, limited time, and constant pressure.
-</p>
+        학생, 시험 준비생 및 평생 학습자를 위한 실용적인 포토 리딩 워크북입니다. 미리보기, 집중, 핵심 내용 회상 연습을 통해 체계적인 독서 습관을 만들어 보세요.
+      </p>
 
     
 <button type="button"
   id="heroBuyBtn"
         class="btn-primary hero-cta payment-option pay-korea"
         onclick="openPaddleCheckout()">
-  즉시 이용하기 - ₩7900
+  워크북 구매하기 - ₩7,900
 </button>
+<a class="hero-secondary-cta" href="language.html">무료 독서 속도 테스트</a>
 
       <p class="hero-trust">
-        즉시 이용 • 일회성 결제 • PDF 전자책
+        단계별 연습 • 자기 주도 학습 • 디지털 PDF 워크북
       </p>
     </div>
 
@@ -2852,21 +2885,25 @@ hideEdgeOnPages();
 
   const translations = {
   en: {
-heroBuyBtn: "Get Instant Access - ₹242",
+heroBuyBtn: "Get the Workbook - ₹242",
+    heroBadge: "A PRACTICAL DIGITAL LEARNING WORKBOOK",
+    heroTest: "Try the Free Reading Test",
     navHome: "Home",
     navWho: "Test",
     navAuthor: "Author",
     navPreview: "Preview",
     navBuy: "Buy",
 
-    heroTitle1: "Read 10x Faster",
-    heroTitle2: "Without Losing Comprehension",
+    heroTitle1: "Read with Focus.",
+    heroTitle2: "Learn with Purpose.",
     heroSubtitle:
-      "For students handling massive syllabus, limited time, and constant pressure."
+      "A practical photo-reading workbook for students, exam candidates and lifelong learners. Build a more structured reading routine with guided exercises in preview, focus and recall."
   },
 
   ko: {
-    heroBuyBtn: "즉시 이용하기 - ₩7900",
+    heroBuyBtn: "워크북 구매하기 - ₩7,900",
+    heroBadge: "실용적인 디지털 학습 워크북",
+    heroTest: "무료 독서 속도 테스트",
 
     navHome: "홈",
     navWho: "테스트",
@@ -2874,16 +2911,18 @@ heroBuyBtn: "Get Instant Access - ₹242",
     navPreview: "미리보기",
     navBuy: "구매",
 
-    heroTitle1: "10배 더 빠르게 읽으세요",
-    heroTitle2: "이해력을 잃지 않고",
+    heroTitle1: "집중해서 읽고",
+    heroTitle2: "목표를 향해 배우세요",
     heroSubtitle:
-      "방대한 학습량과 제한된 시간 속에서 공부하는 학생들을 위한 시스템입니다."
+      "학생, 시험 준비생 및 평생 학습자를 위한 실용적인 포토 리딩 워크북입니다. 미리보기, 집중, 핵심 내용 회상 연습을 통해 체계적인 독서 습관을 만들어 보세요."
   }
 };
 
 function setLanguage(lang) {
 document.getElementById("heroBuyBtn").textContent =
     translations[lang].heroBuyBtn;
+  document.getElementById("heroBadge").textContent = translations[lang].heroBadge;
+  document.querySelector(".hero-secondary-cta").textContent = translations[lang].heroTest;
   document.getElementById("navHome").textContent =
     translations[lang].navHome;
 
