@@ -3634,55 +3634,99 @@ hideEdgeOnPages();
   routeVisitor();
 </script>
 
-<!-- MOBILE NAVIGATION ALIGNMENT FIX -->
+<!-- FINAL MOBILE NAVIGATION FIX -->
 <style>
 @media (max-width: 760px) {
   .top-nav {
+    position: sticky !important;
+    top: 8px !important;
+    left: auto !important;
+    right: auto !important;
+    box-sizing: border-box !important;
+    width: calc(100% - 20px) !important;
+    max-width: 1180px !important;
+    min-height: 56px !important;
+    margin: 10px auto 16px !important;
+    padding: 7px !important;
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
     justify-content: flex-start !important;
+    gap: 4px !important;
     direction: ltr !important;
     overflow-x: auto !important;
     overflow-y: hidden !important;
     overscroll-behavior-x: contain;
     -webkit-overflow-scrolling: touch;
-    scroll-padding-inline: 8px;
+    scrollbar-width: none;
+    scroll-behavior: auto !important;
+    overflow-anchor: none;
   }
+
+  .top-nav::-webkit-scrollbar {
+    display: none;
+  }
+
   .top-nav a {
+    position: relative !important;
     flex: 0 0 auto !important;
+    min-width: max-content !important;
+    min-height: 40px !important;
+    padding: 9px 10px !important;
+    gap: 6px !important;
+    font-size: .78rem !important;
     white-space: nowrap !important;
   }
-  .top-nav a:first-child {
-    margin-inline-start: 0 !important;
-    margin-inline-end: 0 !important;
+
+  .top-nav a#navLanguage {
+    position: static !important;
+    left: auto !important;
+  }
+
+  .top-nav a svg {
+    width: 18px !important;
+    height: 18px !important;
+    flex: 0 0 18px !important;
+  }
+}
+
+@media (max-width: 420px) {
+  .top-nav {
+    gap: 3px !important;
+    padding: 6px !important;
+  }
+
+  .top-nav a {
+    padding: 8px 8px !important;
+    font-size: .74rem !important;
+  }
+
+  .top-nav a svg {
+    width: 16px !important;
+    height: 16px !important;
+    flex-basis: 16px !important;
   }
 }
 </style>
 <script>
+/* Keep the mobile menu aligned to its first item after browser scroll restoration. */
 (() => {
+  const nav = document.querySelector(".top-nav");
+  if (!nav) return;
+
   const resetMobileNav = () => {
-    if (window.matchMedia("(max-width: 760px)").matches) {
-      const nav = document.querySelector(".top-nav");
-      if (nav) nav.scrollLeft = 0;
-    }
-  };
-  window.addEventListener("pageshow", resetMobileNav);
-  document.addEventListener("DOMContentLoaded", resetMobileNav);
-})();
-</script>
-
-
-<script>
-/* RESET MOBILE NAVIGATION TO ITS FIRST ITEM */
-(function () {
-  function resetMobileNavigation() {
-    const nav = document.querySelector(".top-nav");
-    if (nav && window.matchMedia("(max-width: 760px)").matches) {
+    if (!window.matchMedia("(max-width: 760px)").matches) return;
+    nav.scrollLeft = 0;
+    requestAnimationFrame(() => {
       nav.scrollLeft = 0;
-    }
-  }
+      setTimeout(() => { nav.scrollLeft = 0; }, 80);
+    });
+  };
 
-  resetMobileNavigation();
-  window.addEventListener("pageshow", resetMobileNavigation);
-  window.addEventListener("load", resetMobileNavigation);
+  resetMobileNav();
+  window.addEventListener("pageshow", resetMobileNav);
+  window.addEventListener("load", resetMobileNav);
+  window.addEventListener("orientationchange", resetMobileNav);
 })();
 </script>
 
