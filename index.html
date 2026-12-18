@@ -2841,6 +2841,78 @@ body {
     font-size: .82rem;
   }
 }
+/* SHARED COMPACT NAVIGATION — ENGLISH */
+.top-nav {
+  position: sticky;
+  top: 12px;
+  z-index: 1000;
+  width: min(1180px, calc(100% - 32px));
+  min-height: 62px;
+  margin: 12px auto 22px;
+  padding: 8px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(5px, 1vw, 14px);
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  border: 1px solid rgba(20,39,68,.10);
+  border-radius: 18px;
+  background: rgba(255,255,255,.96);
+  box-shadow: 0 10px 30px rgba(15,32,58,.08);
+  backdrop-filter: blur(14px);
+  scrollbar-width: none;
+}
+.top-nav::-webkit-scrollbar { display:none; }
+.top-nav a {
+  display: inline-flex;
+  flex: 0 0 auto;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: max-content;
+  min-height: 42px;
+  padding: 10px 14px;
+  border: 0;
+  border-radius: 11px;
+  color: #526176;
+  background: transparent;
+  font-size: .88rem;
+  font-weight: 650;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background .2s ease, color .2s ease, transform .2s ease;
+}
+.top-nav a:hover, .top-nav a.active {
+  color: #142744;
+  background: #edf1f7;
+}
+.top-nav a#navLanguage {
+  position: absolute;
+  left: 14px;
+  border: 1px solid #e5eaf1;
+  color: #142744;
+  background: #f8fafc;
+}
+.top-nav a:last-child {
+  color: #fff;
+  background: linear-gradient(120deg,#f59e0b,#ec4899);
+  box-shadow: 0 5px 14px rgba(236,72,153,.18);
+}
+.top-nav a:last-child:hover { color:#fff; transform:translateY(-1px); }
+.top-nav a svg { width:18px; height:18px; flex:0 0 18px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+@media (max-width:760px) {
+ .top-nav { width:calc(100% - 20px); min-height:56px; margin:10px auto 16px; justify-content:flex-start; gap:4px; padding:7px; border-radius:15px; }
+ .top-nav a { min-height:40px; padding:9px 10px; gap:6px; font-size:.78rem; }
+ .top-nav a#navLanguage { position:static; }
+}
+@media (max-width:420px) {
+ .top-nav { gap:2px; padding:6px; }
+ .top-nav a { padding:8px 7px; font-size:.72rem; }
+ .top-nav a svg { width:16px; height:16px; flex-basis:16px; }
+}
+
 </style>
 
   <script type="application/ld+json">
