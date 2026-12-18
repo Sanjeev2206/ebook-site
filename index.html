@@ -2935,6 +2935,70 @@ main { padding-top: 0 !important; }
   #hero.hero-section { margin-top: 6px; }
 }
 
+/* MATCHED NAV + HERO SYSTEM */
+.top-nav {
+  width:min(1180px,calc(100% - 32px)) !important;
+  min-height:62px !important;
+  margin:12px auto 22px !important;
+  padding:8px 14px !important;
+  display:flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  gap:clamp(5px,1vw,14px) !important;
+  position:sticky !important;
+  top:12px !important;
+  left:auto !important;
+  right:auto !important;
+  transform:none !important;
+  overflow:visible !important;
+  border:1px solid rgba(20,39,68,.10) !important;
+  border-radius:18px !important;
+  background:rgba(255,255,255,.97) !important;
+  box-shadow:0 10px 30px rgba(15,32,58,.08) !important;
+  backdrop-filter:blur(14px);
+}
+.top-nav a {
+  display:inline-flex !important;
+  flex:0 0 auto !important;
+  flex-direction:row !important;
+  align-items:center !important;
+  justify-content:center !important;
+  gap:8px !important;
+  min-width:max-content !important;
+  min-height:42px !important;
+  padding:10px 14px !important;
+  border-radius:11px !important;
+  color:#526176 !important;
+  background:transparent !important;
+  font-size:.88rem !important;
+  font-weight:650 !important;
+  text-decoration:none !important;
+  white-space:nowrap !important;
+}
+.top-nav a:hover,.top-nav a.active {color:#142744 !important;background:#edf1f7 !important;}
+.top-nav a#navLanguage {
+  position:absolute !important;left:14px !important;
+  border:1px solid #e5eaf1 !important;color:#142744 !important;background:#f8fafc !important;
+}
+.top-nav a#navBuy {color:#fff !important;background:linear-gradient(120deg,#f59e0b,#ec4899) !important;box-shadow:0 5px 14px rgba(236,72,153,.18) !important;}
+.top-nav a svg {width:18px !important;height:18px !important;flex:0 0 18px !important;fill:none !important;stroke:currentColor !important;stroke-width:1.8 !important;stroke-linecap:round !important;stroke-linejoin:round !important;}
+#hero.hero-section {margin-top:8px !important;}
+#hero .hero-copy {max-width:590px;}
+#hero .hero-title {letter-spacing:-.035em;line-height:1.16;}
+#hero .hero-subtitle {max-width:570px;line-height:1.75;margin-bottom:22px;}
+#hero .hero-cta {display:inline-flex !important;align-items:center;justify-content:center;min-height:52px;padding:14px 24px;border-radius:12px;font-weight:700;box-shadow:0 9px 22px rgba(20,39,68,.16);}
+#hero .hero-secondary-cta {display:inline-flex;align-items:center;justify-content:center;min-height:48px;margin:12px 0 0 10px;padding:12px 18px;border:1px solid #d7dee8;border-radius:12px;background:#fff;color:#243852;font-weight:650;text-decoration:none;}
+#hero .hero-visual {align-self:stretch;}
+.korean-stamp {display:none !important;}
+@media(max-width:760px){
+ .top-nav{width:calc(100% - 20px) !important;min-height:56px !important;margin:10px auto 16px !important;justify-content:flex-start !important;gap:3px !important;padding:7px !important;overflow-x:auto !important;scrollbar-width:none;}
+ .top-nav::-webkit-scrollbar{display:none;}
+ .top-nav a{min-height:40px !important;padding:9px 10px !important;gap:6px !important;font-size:.78rem !important;}
+ .top-nav a#navLanguage{position:static !important;}
+ #hero .hero-copy{max-width:100%;}
+ #hero .hero-cta,#hero .hero-secondary-cta{margin:8px 0 0;width:100%;}
+}
+
 </style>
 
   <script type="application/ld+json">
