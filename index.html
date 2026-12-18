@@ -2913,6 +2913,28 @@ body {
  .top-nav a svg { width:16px; height:16px; flex-basis:16px; }
 }
 
+/* FINAL LAYOUT POLISH */
+.top-nav {
+  left: auto !important;
+  right: auto !important;
+  transform: none !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  overflow-x: visible;
+}
+.top-nav a#navLanguage {
+  position: absolute;
+  left: 14px;
+}
+main { padding-top: 0 !important; }
+#hero.hero-section { margin-top: 8px; }
+.korean-stamp { display: none !important; }
+@media (max-width:760px) {
+  .top-nav { overflow-x: auto; }
+  .top-nav a#navLanguage { position: static; }
+  #hero.hero-section { margin-top: 6px; }
+}
+
 </style>
 
   <script type="application/ld+json">
