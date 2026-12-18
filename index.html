@@ -2587,6 +2587,39 @@ button.btn-primary {
   }
 }
 
+
+/* INTERNATIONAL EDUCATION BRAND — HERO REFRESH */
+#hero.hero-section {
+  background: radial-gradient(circle at 82% 18%, rgba(213,182,107,.16), transparent 30%), linear-gradient(135deg, #f8faff 0%, #ffffff 52%, #eef3fa 100%);
+  color: #142744; border: 1px solid rgba(20,39,68,.08); box-shadow: 0 22px 60px rgba(20,39,68,.09);
+}
+#hero .hero-copy { max-width: 640px; }
+#hero .hero-badge { background: #142744; color: #f6e9c7; letter-spacing: .08em; font-size: .72rem; padding: 9px 15px; }
+#hero .hero-title { color: #142744; font-size: clamp(2.7rem, 5vw, 4.65rem); line-height: 1.06; letter-spacing: -.035em; font-weight: 600; }
+#hero .hero-title span { color: #315477; font-family: Inter, system-ui, sans-serif; font-size: clamp(1.65rem, 3vw, 2.35rem); line-height: 1.2; letter-spacing: -.025em; margin-top: 8px; }
+#hero .hero-subtitle { color: #536477; max-width: 570px; font-size: clamp(1rem, 1.3vw, 1.12rem); line-height: 1.75; margin-bottom: 22px; }
+#hero .hero-cta { min-height: 52px; border-radius: 12px; padding: 14px 24px; font-weight: 700; box-shadow: 0 9px 22px rgba(20,39,68,.16); }
+#hero .hero-secondary-cta { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; margin: 12px 0 0 10px; padding: 12px 18px; border: 1px solid rgba(20,39,68,.22); border-radius: 12px; color: #142744; background: rgba(255,255,255,.82); font-size: .94rem; font-weight: 650; text-decoration: none; transition: background .2s ease, transform .2s ease; }
+#hero .hero-secondary-cta:hover { background: #fff; transform: translateY(-2px); }
+#hero .hero-trust { color: #68788b; font-size: .82rem; line-height: 1.6; margin-top: 15px; }
+#hero .hero-visual { min-height: 360px; }
+#hero .hero-book { filter: drop-shadow(0 28px 34px rgba(20,39,68,.22)); }
+@media (max-width: 900px) {
+  #hero.hero-section { text-align: center; }
+  #hero .hero-copy { max-width: 680px; }
+  #hero .hero-subtitle { margin-left: auto; margin-right: auto; }
+  #hero .hero-visual { order: -1; }
+  #hero .hero-secondary-cta { margin-left: 6px; margin-right: 6px; }
+}
+@media (max-width: 520px) {
+  #hero.hero-section { width: calc(100% - 22px); padding: 26px 17px 30px; border-radius: 20px; }
+  #hero .hero-title { font-size: clamp(2.15rem, 9vw, 2.8rem); line-height: 1.1; }
+  #hero .hero-title span { font-size: clamp(1.25rem, 5.4vw, 1.65rem); line-height: 1.3; }
+  #hero .hero-subtitle { font-size: .96rem; line-height: 1.7; }
+  #hero .hero-cta, #hero .hero-secondary-cta { width: 100%; margin: 8px 0 0; }
+  #hero .hero-visual { min-height: 0; }
+}
+
 </style>
 
   <script type="application/ld+json">
@@ -2653,15 +2686,14 @@ button.btn-primary {
   <div class="hero-inner">
 
     <div class="hero-copy">
-      
-     <h1 class="hero-title">
-  <span id="heroTitle1">Read 10x Faster</span>
-  <span id="heroTitle2">Without Losing Comprehension</span>
-</h1>
-
+      <span class="hero-badge">A PRACTICAL DIGITAL LEARNING WORKBOOK</span>
+      <h1 class="hero-title">
+        <span id="heroTitle1">Read with Focus.</span>
+        <span id="heroTitle2">Learn with Purpose.</span>
+      </h1>
       <p class="hero-subtitle" id="heroSubtitle">
-  For students handling massive syllabus, limited time, and constant pressure.
-</p>
+        A practical photo-reading workbook for students, exam candidates and lifelong learners. Build a more structured reading routine with guided exercises in preview, focus and recall.
+      </p>
 
     <a href="https://rzp.io/rzp/eOcnFgl"
    data-price="242" data-currency="INR"
@@ -2669,17 +2701,18 @@ button.btn-primary {
    class="btn-primary hero-cta payment-option pay-india"
    target="_blank"
    rel="noopener noreferrer">
-  Get Instant Access - ₹242
+  Get the Workbook - ₹242
 </a>
 
 <button type="button"
         class="btn-primary hero-cta payment-option pay-korea"
         onclick="openPaddleCheckout()">
-  Get Instant Access - ₩7900
+  Get the Workbook - ₩7,900
 </button>
+<a class="hero-secondary-cta" href="language.html">Try the Free Reading Test</a>
 
       <p class="hero-trust">
-        Instant access • One-time payment • PDF ebook
+        Guided exercises • Self-paced practice • Digital PDF workbook
       </p>
     </div>
 
