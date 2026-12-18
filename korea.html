@@ -2587,6 +2587,31 @@ body {
   }
 }
 
+
+/* NAVIGATION ORIENTATION FIX */
+.top-nav a {
+  flex-direction: row;
+  flex: 0 0 auto;
+  min-width: max-content;
+  min-height: 42px;
+  gap: 8px;
+  white-space: nowrap;
+}
+.top-nav a svg {
+  flex: 0 0 18px;
+  width: 18px;
+  height: 18px;
+}
+@media (max-width: 760px) {
+  .top-nav a {
+    flex-direction: row;
+    min-height: 40px;
+    min-width: max-content;
+    padding: 9px 11px;
+    gap: 7px;
+    font-size: .82rem;
+  }
+}
 </style>
 </head>
 
