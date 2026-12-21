@@ -4562,3 +4562,25 @@ showPaymentForCountry();
 }
 
 </style>
+ 
+<!-- DESKTOP FLOATING NAV FIX: keep the top navigation visible while scrolling -->
+<style>
+@media (min-width: 761px) {
+  .top-nav {
+    position: fixed !important;
+    top: 12px !important;
+    left: 50% !important;
+    right: auto !important;
+    transform: translateX(-50%) !important;
+    width: min(1180px, calc(100% - 32px)) !important;
+    margin: 0 !important;
+    z-index: 10000 !important;
+  }
+
+  /* The fixed bar is removed from document flow, so preserve content clearance. */
+  main {
+    padding-top: 86px !important;
+  }
+}
+</style>
+
