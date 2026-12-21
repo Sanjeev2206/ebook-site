@@ -4828,4 +4828,16 @@ main { padding-top: 0 !important; }
   #buy .payment-icons { gap: 11px 13px; }
 }
 
+
+/* FIX: respect country-specific payment visibility inside the redesigned buy card */
+#buy .buy-panel .payment-option {
+  display: none !important;
+}
+#buy .buy-panel .payment-option.is-visible {
+  display: flex !important;
+}
+#buy .buy-panel .buy-price.payment-option.is-visible {
+  display: block !important;
+}
+
 </style>
