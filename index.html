@@ -3379,42 +3379,33 @@ main { padding-top: 0 !important; }
   </section>
 
   <div class="faq-share-wrap">
-  <section id="faq" class="faq-section">
-      <h2 class="faq-title">Frequently Asked Questions</h2>
-
-  <div class="faq-item">
-    <button class="faq-question">Is this ebook suitable for competitive exams?</button>
-    <div class="faq-answer">
-      <p>Yes. This system is designed for students preparing for exams such as UPSC, NET, SSC, judicial service examinations, and the Korean CSAT. It can support preparation for exams where reading speed and comprehension both matter.</p>
-.</p>
-    </div>
+  <section id="faq" class="faq-section" aria-label="Frequently asked questions">
+  <div class="faq-intro">
+    <span class="faq-eyebrow">HELP &amp; SUPPORT</span>
+    <h2 class="faq-title">Questions?<br>We've Got Answers.</h2>
+    <p>Everything you need to know before starting your photo-reading practice.</p>
+    <div class="faq-intro-note"><span aria-hidden="true">✦</span><span>Still have a question? Get in touch and we'll help.</span></div>
   </div>
-
-  <div class="faq-item">
-    <button class="faq-question">Is this speed reading or photo reading?</button>
-    <div class="faq-answer">
-      <p>This is a photo-reading system, not a traditional speed-reading course.</p>
+  <div class="faq-list">
+    <div class="faq-item">
+      <button class="faq-question" type="button" aria-expanded="false" aria-controls="faq-answer-1">Is this ebook suitable for competitive exams?</button>
+      <div class="faq-answer" id="faq-answer-1"><p>Yes. This system is designed for students preparing for exams such as UPSC, NET, SSC, judicial service examinations, and the Korean CSAT. It can support preparation for exams where reading speed and comprehension both matter.</p></div>
     </div>
-  </div>
-
-  <div class="faq-item">
-    <button class="faq-question">How soon will I see results?</button>
-    <div class="faq-answer">
-      <p>With consistent practice, many readers may begin to notice progress within 7–14 days. Results vary by person.</p>
+    <div class="faq-item">
+      <button class="faq-question" type="button" aria-expanded="false" aria-controls="faq-answer-2">Is this speed reading or photo reading?</button>
+      <div class="faq-answer" id="faq-answer-2"><p>This is a photo-reading system, not a traditional speed-reading course.</p></div>
     </div>
-  </div>
-
-  <div class="faq-item">
-    <button class="faq-question">Is this a course or a PDF?</button>
-    <div class="faq-answer">
-      <p>It is a downloadable PDF eBook that you can keep and use.</p>
+    <div class="faq-item">
+      <button class="faq-question" type="button" aria-expanded="false" aria-controls="faq-answer-3">How soon will I see results?</button>
+      <div class="faq-answer" id="faq-answer-3"><p>With consistent practice, many readers may begin to notice progress within 7–14 days. Results vary by person.</p></div>
     </div>
-  </div>
-
-  <div class="faq-item">
-    <button class="faq-question">Is there any refund?</button>
-    <div class="faq-answer">
-      <p>Because this is a digital product available immediately after purchase, refunds are not offered.</p>
+    <div class="faq-item">
+      <button class="faq-question" type="button" aria-expanded="false" aria-controls="faq-answer-4">Is this a course or a PDF?</button>
+      <div class="faq-answer" id="faq-answer-4"><p>It is a downloadable PDF eBook that you can keep and use.</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question" type="button" aria-expanded="false" aria-controls="faq-answer-5">Is there any refund?</button>
+      <div class="faq-answer" id="faq-answer-5"><p>Because this is a digital product available immediately after purchase, refunds are not offered.</p></div>
     </div>
   </div>
 </section>
@@ -3455,31 +3446,38 @@ main { padding-top: 0 !important; }
   <div class="footer-inner">
     <div class="footer-brand">
       <strong>Read for Speed</strong>
-      <span>© 2026 Read for Speed. A focused digital reading system for students and serious learners.</span>
+      <span>A focused digital reading system for students and serious learners. Build a more structured reading routine with guided practice.</span>
     </div>
-
-    <div class="footer-links">
-      <a href="/terms-and-conditions.html">Terms</a>
-      <a href="/privacy-policy.html">Privacy</a>
-      <a href="/refund-policy.html">Refunds</a>
+    <nav class="footer-nav" aria-label="Explore">
+      <h2 class="footer-heading">Explore</h2>
+      <a href="/?lang=en">Home</a>
+      <a href="#book-preview">Book Preview</a>
+      <a href="#faq">Frequently Asked Questions</a>
+    </nav>
+    <div class="footer-support">
+      <h2 class="footer-heading">Information</h2>
+      <a href="/terms-and-conditions.html">Terms &amp; Conditions</a>
+      <a href="/privacy-policy.html">Privacy Policy</a>
+      <a href="/refund-policy.html">Refund Policy</a>
+      <p>Thank you for learning with Read for Speed.</p>
     </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Read for Speed. All rights reserved.</span>
+    <a href="#hero">Back to top ↑</a>
   </div>
 </footer>
 <script>
   document.querySelectorAll('.faq-question').forEach(button => {
     button.addEventListener('click', () => {
-      const item = button.parentElement;
-      item.classList.toggle('active');
-
+      const item = button.closest('.faq-item');
       const answer = item.querySelector('.faq-answer');
-      if (item.classList.contains('active')) {
-        answer.style.maxHeight = answer.scrollHeight + 'px';
-      } else {
-        answer.style.maxHeight = null;
-      }
+      const isOpen = button.getAttribute('aria-expanded') === 'true';
+      button.setAttribute('aria-expanded', String(!isOpen));
+      item.classList.toggle('active', !isOpen);
+      answer.style.maxHeight = isOpen ? null : answer.scrollHeight + 'px';
     });
-  });
-</script>
+  });</script>
 <script>
 (() => {
   const section = document.querySelector('#book-preview');
@@ -4200,6 +4198,263 @@ main { padding-top: 0 !important; }
 }
 @media (prefers-reduced-motion: reduce) {
   .book-preview-page, .book-preview-dot, .book-carousel-arrow { transition: none; }
+}
+
+
+/* FAQ + FOOTER — unified ivory and forest-green finish */
+.faq-share-wrap {
+  width: min(1320px, calc(100% - 40px)) !important;
+  margin: 34px auto 0 !important;
+  padding: 0 0 20px !important;
+}
+.faq-share-wrap::before { display: none !important; }
+#faq.faq-section {
+  display: grid;
+  grid-template-columns: minmax(230px, .78fr) minmax(0, 1.45fr);
+  align-items: start;
+  gap: clamp(28px, 5vw, 72px);
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: clamp(28px, 4vw, 54px);
+  text-align: left;
+  color: #173b2a;
+  background:
+    radial-gradient(circle at 8% 8%, rgba(198, 230, 184, .48), transparent 32%),
+    linear-gradient(135deg, #fffefa 0%, #f5f9ef 100%);
+  border: 1px solid rgba(47, 105, 68, .13);
+  border-radius: 28px;
+  box-shadow: 0 20px 52px rgba(35, 73, 47, .09);
+}
+.faq-intro { position: sticky; top: 110px; }
+.faq-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 16px;
+  padding: 8px 13px;
+  border-radius: 999px;
+  color: #28613b;
+  background: #e6f3dc;
+  font-size: .76rem;
+  font-weight: 800;
+  letter-spacing: .07em;
+}
+.faq-eyebrow::before { content: "?"; display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; color: #fff; background: #39764b; }
+#faq .faq-title {
+  margin: 0 0 16px;
+  color: #173b2a;
+  text-align: left;
+  font-family: inherit;
+  font-size: clamp(2rem, 3.6vw, 3.15rem);
+  font-weight: 780;
+  line-height: 1.12;
+  letter-spacing: -.045em;
+}
+.faq-intro p {
+  max-width: 330px;
+  margin: 0;
+  color: #586b5e;
+  font-size: 1rem;
+  line-height: 1.75;
+}
+.faq-intro-note {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin-top: 26px;
+  padding: 14px 16px;
+  max-width: 330px;
+  border: 1px solid #d8e8d2;
+  border-radius: 15px;
+  background: rgba(255,255,255,.72);
+  color: #315a3d;
+  font-size: .88rem;
+  font-weight: 650;
+  line-height: 1.45;
+}
+.faq-intro-note span:first-child {
+  display: grid;
+  place-items: center;
+  flex: 0 0 34px;
+  height: 34px;
+  border-radius: 50%;
+  color: #28613b;
+  background: #e8f4df;
+  font-size: 1.1rem;
+}
+.faq-list { min-width: 0; }
+.faq-list .faq-item {
+  margin: 0 0 10px;
+  padding: 0 18px;
+  border: 1px solid #e1e9dc;
+  border-radius: 15px;
+  background: rgba(255,255,255,.86);
+  box-shadow: 0 4px 14px rgba(28, 67, 39, .035);
+  transition: border-color .2s ease, box-shadow .2s ease, background .2s ease;
+}
+.faq-list .faq-item.active {
+  border-color: #b9d5b6;
+  background: #fff;
+  box-shadow: 0 9px 22px rgba(28, 67, 39, .07);
+}
+.faq-list .faq-question {
+  display: block;
+  width: 100%;
+  min-height: 62px;
+  padding: 17px 42px 17px 0;
+  color: #203d2a;
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 720;
+  line-height: 1.45;
+  text-align: left;
+  border: 0;
+  background: transparent;
+}
+.faq-list .faq-question::after {
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  display: grid;
+  place-items: center;
+  width: 29px;
+  height: 29px;
+  border-radius: 50%;
+  color: #2d7042;
+  background: #eaf4e4;
+  font-size: 1.2rem;
+}
+.faq-list .faq-answer p {
+  margin: 0;
+  padding: 0 0 19px;
+  color: #53675a;
+  font-size: .94rem;
+  line-height: 1.75;
+}
+.faq-list .faq-question:focus-visible,
+.site-footer a:focus-visible {
+  outline: 3px solid #e7ad4d;
+  outline-offset: 4px;
+  border-radius: 5px;
+}
+.share-section {
+  padding: 30px 12px 16px !important;
+  color: #274c34;
+}
+.share-section .share-label { color: #526b59; font-weight: 650; }
+.share-buttons a { border-radius: 999px !important; }
+.site-footer {
+  width: 100% !important;
+  max-width: none !important;
+  margin: 34px 0 0 !important;
+  padding: 0 !important;
+  color: #e6efe7 !important;
+  background:
+    radial-gradient(circle at 88% 8%, rgba(105, 157, 105, .18), transparent 28%),
+    linear-gradient(135deg, #102d20 0%, #173d2a 55%, #1c4931 100%);
+  border: 0 !important;
+  border-radius: 0 !important;
+}
+.footer-inner {
+  display: grid !important;
+  grid-template-columns: 1.4fr .8fr 1fr;
+  align-items: start !important;
+  gap: 42px !important;
+  width: min(1240px, calc(100% - 48px));
+  margin: 0 auto;
+  padding: 54px 0 42px;
+}
+.footer-brand { text-align: left !important; }
+.footer-brand strong {
+  margin: 0 0 12px !important;
+  color: #fff !important;
+  font-family: inherit !important;
+  font-size: 1.65rem !important;
+  font-weight: 780 !important;
+  letter-spacing: -.035em;
+}
+.footer-brand span {
+  max-width: 390px !important;
+  color: #c5d8c9 !important;
+  font-size: .91rem !important;
+  line-height: 1.75 !important;
+}
+.footer-heading {
+  margin: 4px 0 17px;
+  color: #a9d39e;
+  font-size: .76rem;
+  font-weight: 800;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+.footer-nav, .footer-support {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+.footer-nav a, .footer-support a, .footer-bottom a {
+  color: #e0ebe1 !important;
+  text-decoration: none;
+  font-size: .9rem;
+  font-weight: 520;
+  transition: color .2s ease, transform .2s ease;
+}
+.footer-nav a:hover, .footer-support a:hover, .footer-bottom a:hover {
+  color: #b8e3a9 !important;
+  transform: translateX(2px);
+}
+.footer-support p {
+  max-width: 270px;
+  margin: 0;
+  color: #bdd0c1;
+  font-size: .88rem;
+  line-height: 1.65;
+}
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 18px;
+  width: min(1240px, calc(100% - 48px));
+  margin: 0 auto;
+  padding: 18px 0 22px;
+  border-top: 1px solid rgba(220, 240, 222, .16);
+  color: #afc5b4;
+  font-size: .8rem;
+}
+.footer-bottom a { font-size: .8rem; color: #bdd0c1 !important; }
+@media (max-width: 760px) {
+  .faq-share-wrap { width: calc(100% - 22px) !important; margin-top: 22px !important; }
+  #faq.faq-section {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding: 26px 17px;
+    border-radius: 21px;
+  }
+  .faq-intro { position: static; }
+  #faq .faq-title { font-size: clamp(1.85rem, 8vw, 2.45rem); }
+  .faq-intro p { max-width: none; font-size: .94rem; }
+  .faq-intro-note { margin-top: 16px; max-width: none; }
+  .faq-list .faq-item { padding: 0 13px; }
+  .faq-list .faq-question { min-height: 58px; font-size: .94rem; }
+  .faq-list .faq-answer p { font-size: .9rem; }
+  .footer-inner {
+    grid-template-columns: 1fr 1fr;
+    gap: 30px 20px !important;
+    width: calc(100% - 40px);
+    padding: 38px 0 30px;
+  }
+  .footer-brand { grid-column: 1 / -1; }
+  .footer-bottom { width: calc(100% - 40px); align-items: flex-start; flex-direction: column; gap: 9px; }
+}
+@media (max-width: 390px) {
+  .footer-inner { grid-template-columns: 1fr; }
+  .footer-brand { grid-column: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .faq-list .faq-item, .footer-nav a, .footer-support a { transition: none; }
 }
 
 </style>
