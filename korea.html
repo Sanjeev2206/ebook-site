@@ -3003,68 +3003,34 @@ main { padding-top: 0 !important; }
   </div>
 </section>
 
-<section id="buy" class="premium-buy-section">
-  
+<section id="buy" class="premium-buy-section" aria-label="Read for Speed 워크북 구매">
   <div class="buy-card">
-
     <div class="buy-copy">
-      <span class="buy-kicker">한정 기간 특별 혜택</span>
-<img src="assets/images/female-student.png"
-  alt="Korean student excited about Photo Reading"
-  class="korean-student-overlay"
->
+      <span class="buy-kicker">READ FOR SPEED</span>
+      <img src="assets/images/female-student.png"
+           alt="포토 리딩 워크북을 들고 있는 학생"
+           class="korean-student-overlay"
+           loading="lazy"
+           decoding="async">
       <h2>포토 리딩 시스템을 시작하세요</h2>
-
-      <p>
-        인도와 한국의 학생들을 위한 실용적인 전자책입니다. 읽기 속도와 집중력을 높이고, 더욱 자신 있게 시험을 준비하세요.
-      </p>
+      <p>더 빠르게 읽고, 집중력을 유지하며, 자신 있게 복습할 수 있도록 돕는 실용적인 워크북입니다.</p>
     </div>
-
     <div class="buy-panel">
-
-      
-
-      
       <div class="buy-price payment-option pay-korea" data-price="7900" data-currency="KRW" aria-label="가격: 7,900원">₩7,900</div>
-
-      <div class="buy-price-note">
-        일회성 결제. PDF 평생 이용 가능.
-      </div>
-
+      <div class="buy-price-note">일회성 결제 · PDF 평생 이용</div>
       <div class="buy-benefits">
         <span>결제 후 즉시 다운로드</span>
         <span>구독료나 숨겨진 추가 비용 없음</span>
-        <span>시험, PDF 학습 및 복습에 적합</span>
+        <span>학습, 시험 준비 및 복습에 활용</span>
       </div>
-
-     
-     <button type="button"
-        class="btn-primary payment-option pay-korea"
-        onclick="openPaddleCheckout()">
-  시스템 이용하기 - ₩7900
-</button>
-
-      <div class="payment-icons">
-        <div class="pay-item">
-          <img src="assets/icons/visa.svg" alt="Visa">
-        </div>
-
-        <div class="pay-item">
-          <img src="assets/icons/mastercard.svg" alt="Mastercard">
-        </div>
-
-        <div class="pay-item">
-          <img src="https://upload.wikimedia.org/wikipedia/commons/f/f2/Google_Pay_Logo.svg" alt="Google Pay">
-        </div>
-
-        
+      <button type="button" class="btn-primary payment-option pay-korea" onclick="openPaddleCheckout()">워크북 구매하기 – ₩7,900</button>
+      <div class="payment-icons" aria-label="사용 가능한 결제 수단">
+        <div class="pay-item"><img src="assets/icons/visa.svg" alt="Visa"></div>
+        <div class="pay-item"><img src="assets/icons/mastercard.svg" alt="Mastercard"></div>
+        <div class="pay-item"><img src="https://upload.wikimedia.org/wikipedia/commons/f/f2/Google_Pay_Logo.svg" alt="Google Pay"></div>
       </div>
-
-      <div class="buy-safe-note">
-        안전한 결제 • 즉시 이용 • 디지털 상품
-      </div>
+      <div class="buy-safe-note">안전한 결제 · 즉시 이용 · 디지털 상품</div>
     </div>
-
   </div>
 </section>
   
@@ -4379,6 +4345,203 @@ showPaymentForCountry();
 }
 @media (prefers-reduced-motion: reduce) {
   #reading-method .learn-card { transition: none; }
+}
+
+
+/* Buy section refresh: calm, product-led layout matching the site palette */
+#buy.premium-buy-section {
+  box-sizing: border-box;
+  width: 100%;
+  padding: clamp(34px, 5vw, 64px) 20px;
+  background: transparent;
+  color: #17201c;
+  text-align: left;
+}
+#buy.premium-buy-section .buy-card {
+  box-sizing: border-box;
+  width: min(100%, 1100px);
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: clamp(26px, 4vw, 46px);
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(330px, .92fr);
+  align-items: center;
+  gap: clamp(26px, 4vw, 54px);
+  border: 1px solid rgba(255,255,255,.9);
+  border-radius: 24px;
+  background: linear-gradient(118deg, #fffaf0 0%, #f8fbf7 56%, #edf7f1 100%);
+  box-shadow: 0 18px 48px rgba(24, 50, 38, .085);
+  backdrop-filter: none;
+}
+#buy .buy-copy { min-width: 0; text-align: left; }
+#buy .korean-student-overlay {
+  display: block;
+  width: clamp(205px, 25vw, 290px);
+  max-width: 100%;
+  height: auto;
+  margin: 0 0 18px;
+  object-fit: contain;
+}
+#buy .buy-kicker {
+  margin: 0 0 18px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: #f6edcf;
+  color: #89620f;
+  font-size: .72rem;
+  font-weight: 750;
+  letter-spacing: .09em;
+}
+#buy .buy-copy h2 {
+  max-width: 590px;
+  margin: 0 0 14px;
+  color: #172b22;
+  font-family: inherit;
+  font-size: clamp(2.1rem, 4vw, 3.45rem);
+  font-weight: 780;
+  line-height: 1.08;
+  letter-spacing: -.045em;
+  text-shadow: none;
+}
+#buy .buy-copy p {
+  max-width: 500px;
+  margin: 0;
+  color: #52645c;
+  font-size: clamp(.98rem, 1.2vw, 1.08rem);
+  font-weight: 450;
+  line-height: 1.68;
+}
+#buy .buy-panel {
+  min-width: 0;
+  padding: clamp(23px, 3vw, 34px);
+  border: 1px solid #e4ece6;
+  border-radius: 20px;
+  background: #fff;
+  color: #17201c;
+  text-align: center;
+  box-shadow: 0 13px 34px rgba(25, 55, 39, .09);
+}
+#buy .buy-price {
+  color: #123e2b;
+  font-size: clamp(2.65rem, 4.5vw, 3.5rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -.045em;
+}
+#buy .buy-price-note {
+  margin-top: 10px;
+  color: #69756e;
+  font-size: .9rem;
+  line-height: 1.45;
+}
+#buy .buy-benefits {
+  display: grid;
+  gap: 9px;
+  margin: 22px 0;
+  color: #344d40;
+  font-size: .9rem;
+  text-align: left;
+}
+#buy .buy-benefits span {
+  position: relative;
+  padding: 10px 12px 10px 38px;
+  border-radius: 10px;
+  background: #f1f7f3;
+}
+#buy .buy-benefits span::before {
+  content: "✓";
+  position: absolute;
+  left: 13px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #23834a;
+  font-size: 1rem;
+  font-weight: 800;
+}
+#buy .buy-panel .btn-primary {
+  display: flex;
+  width: 100%;
+  max-width: none;
+  min-height: 54px;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 14px 18px;
+  border: 0;
+  border-radius: 12px;
+  background: linear-gradient(100deg, #ff9d08 0%, #f45b45 52%, #e94386 100%);
+  color: #fff;
+  box-shadow: 0 9px 20px rgba(230, 75, 91, .17);
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 750;
+  line-height: 1.25;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  animation: none;
+  transition: filter .18s ease, transform .18s ease;
+}
+#buy .buy-panel .btn-primary:hover {
+  filter: brightness(.97);
+  transform: translateY(-1px);
+}
+#buy .payment-icons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 13px 18px;
+  margin: 19px 0 0;
+}
+#buy .payment-icons .pay-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 38px;
+  min-height: 28px;
+}
+#buy .payment-icons .pay-item img {
+  display: block;
+  width: auto;
+  max-width: 76px;
+  height: auto;
+  max-height: 29px;
+  object-fit: contain;
+}
+#buy .buy-safe-note {
+  margin-top: 14px;
+  color: #68756e;
+  font-size: .78rem;
+  line-height: 1.5;
+}
+@media (max-width: 760px) {
+  #buy.premium-buy-section { padding: 30px 13px; }
+  #buy.premium-buy-section .buy-card {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+    padding: 23px;
+    border-radius: 20px;
+  }
+  #buy .buy-copy { text-align: left; }
+  #buy .korean-student-overlay {
+    width: min(230px, 72%);
+    margin: 0 0 15px;
+  }
+  #buy .buy-copy h2 {
+    max-width: 100%;
+    font-size: clamp(2rem, 8vw, 2.8rem);
+    line-height: 1.1;
+  }
+  #buy .buy-copy p { font-size: .98rem; }
+  #buy .buy-panel { padding: 23px 19px; }
+  #buy .buy-price { font-size: 2.8rem; }
+}
+@media (max-width: 390px) {
+  #buy.premium-buy-section .buy-card { padding: 18px; }
+  #buy .buy-panel { padding: 20px 15px; }
+  #buy .buy-benefits { font-size: .84rem; }
+  #buy .payment-icons { gap: 11px 13px; }
 }
 
 </style>
