@@ -11,6 +11,7 @@
   <link rel="alternate" hreflang="ko" href="https://www.photoreadingebook.shop/korea.html">
   <link rel="alternate" hreflang="x-default" href="https://www.photoreadingebook.shop/">
   <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
   <meta property="og:title" content="Read for Speed – Photo Reading System">
   <meta property="og:description" content="Learn a practical photo-reading system to build reading speed, focus and recall. Explore guided exercises for students and serious learners.">
   <meta property="og:url" content="https://www.photoreadingebook.shop/">
@@ -3030,14 +3031,54 @@ main { padding-top: 0 !important; }
 </style>
 
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "WebSite",
-    "name": "Read for Speed – Photo Reading System",
-    "url": "https://www.photoreadingebook.shop/",
-    "description": "Learn a practical photo-reading system to build reading speed, focus and recall. Explore guided exercises for students and serious learners.",
-    "inLanguage": "en"
-  }
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://www.photoreadingebook.shop/#website",
+      "name": "Read for Speed – Photo Reading System",
+      "url": "https://www.photoreadingebook.shop/",
+      "inLanguage": [
+        "en",
+        "ko"
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://www.photoreadingebook.shop/#webpage",
+      "url": "https://www.photoreadingebook.shop/",
+      "name": "Read for Speed – Photo Reading Training Workbook",
+      "description": "A practical photo-reading training workbook with guided exercises to build reading speed, focus and recall.",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://www.photoreadingebook.shop/#website"
+      },
+      "mainEntity": {
+        "@id": "https://www.photoreadingebook.shop/#product"
+      }
+    },
+    {
+      "@type": "Product",
+      "@id": "https://www.photoreadingebook.shop/#product",
+      "name": "Read for Speed – Photo Reading Training Workbook",
+      "description": "A practical photo-reading training workbook with guided exercises to build reading speed, focus and recall.",
+      "image": "https://www.photoreadingebook.shop/assets/images/sales-pic.png",
+      "category": "Digital educational workbook",
+      "author": {
+        "@type": "Person",
+        "name": "Sanjeev Singh"
+      },
+      "offers": {
+        "@type": "Offer",
+        "url": "https://www.photoreadingebook.shop/",
+        "priceCurrency": "INR",
+        "price": "242",
+        "availability": "https://schema.org/InStock"
+      }
+    }
+  ]
+}
   </script>
 
 </head>
