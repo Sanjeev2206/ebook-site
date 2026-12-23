@@ -2896,7 +2896,7 @@ main { padding-top: 0 !important; }
          src="assets/images/eng-version.png"
          alt="Official English Edition"
          class="korean-stamp"
-         loading="eager"
+         loading="lazy"
          decoding="async">
   </div>
 </div>
@@ -3070,9 +3070,9 @@ main { padding-top: 0 !important; }
       </div>
       <button type="button" class="btn-primary payment-option pay-korea" onclick="openPaddleCheckout()">워크북 구매하기 – ₩7,900</button>
       <div class="payment-icons" aria-label="사용 가능한 결제 수단">
-        <div class="pay-item"><img src="assets/icons/visa.svg" alt="Visa"></div>
-        <div class="pay-item"><img src="assets/icons/mastercard.svg" alt="Mastercard"></div>
-        <div class="pay-item"><img src="https://upload.wikimedia.org/wikipedia/commons/f/f2/Google_Pay_Logo.svg" alt="Google Pay"></div>
+        <div class="pay-item"><img src="assets/icons/visa.svg" alt="Visa" loading="lazy" decoding="async"></div>
+        <div class="pay-item"><img src="assets/icons/mastercard.svg" alt="Mastercard" loading="lazy" decoding="async"></div>
+        <div class="pay-item"><img src="https://upload.wikimedia.org/wikipedia/commons/f/f2/Google_Pay_Logo.svg" alt="Google Pay" loading="lazy" decoding="async"></div>
         <div class="pay-item"><img src="assets/icons/kakaopay.svg" alt="KakaoPay"></div>
       </div>
       <div class="buy-safe-note">안전한 결제 · 즉시 이용 · 디지털 상품</div>
@@ -3254,40 +3254,39 @@ main { padding-top: 0 !important; }
   render();
 })();
 </script>
-<script src="https://cdn.paddle.com/paddle/v2/paddle.js"></script>
-
 <script>
-  Paddle.Initialize({
-    token: "live_9df2142484d129f2cf1a8db745d"
-  });
-
- function openPaddleCheckout() {
-
-  const email = prompt("Please enter your email address:");
-
-  if (!email) {
-    return;
+  let paddleLoadPromise;
+  function loadPaddle() {
+    if (window.Paddle) return Promise.resolve();
+    if (paddleLoadPromise) return paddleLoadPromise;
+    paddleLoadPromise = new Promise((resolve, reject) => {
+      const script = document.createElement("script");
+      script.src = "https://cdn.paddle.com/paddle/v2/paddle.js";
+      script.async = true;
+      script.onload = () => {
+        try { Paddle.Initialize({ token: "live_9df2142484d129f2cf1a8db745d" }); resolve(); }
+        catch (error) { reject(error); }
+      };
+      script.onerror = () => reject(new Error("Payment service could not be loaded."));
+      document.head.appendChild(script);
+    });
+    return paddleLoadPromise;
   }
 
-  Paddle.Checkout.open({
-    items: [
-      {
-        priceId: "pri_01ks1f43r9bnsjyeykr9ce5k57",
-        quantity: 1
-      }
-    ],
-    customer: {
-      email: email,
-      address: {
-        countryCode: "KR"
-      }
-    },
-    settings: {
-      successUrl: "https://www.photoreadingebook.shop/success.html?lang=ko"
+  async function openPaddleCheckout() {
+    const email = prompt("Please enter your email address:");
+    if (!email) return;
+    try {
+      await loadPaddle();
+      Paddle.Checkout.open({
+        items: [{ priceId: "pri_01ks1f43r9bnsjyeykr9ce5k57", quantity: 1 }],
+        customer: { email, address: { countryCode: "KR" } },
+        settings: { successUrl: "https://www.photoreadingebook.shop/success.html?lang=ko" }
+      });
+    } catch (error) {
+      alert("The payment service could not be loaded. Please try again.");
     }
-  });
-
-}
+  }
 
   const translations = {
   en: {
